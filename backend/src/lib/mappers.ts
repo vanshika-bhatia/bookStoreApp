@@ -1,16 +1,29 @@
-import { Address, Book, CartItem, Order, OrderStatus, Review, User } from '@/types';
-import type { IBook } from '@/models/Book';
+import { Address, Book, CartItem, Order, OrderStatus, User } from '@/types';
+import type { IBook, StoredReview } from '@/models/Book';
 import type { IOrder } from '@/models/Order';
 import type { IUser } from '@/models/User';
 
 type BookRecord = Partial<IBook> & Record<string, unknown>;
-type ReviewRecord = Partial<Review> & Record<string, unknown>;
 type AddressRecord = Partial<Address> & Record<string, unknown>;
 type UserRecord = Partial<IUser> & Record<string, unknown>;
 type OrderRecord = Partial<IOrder> & Record<string, unknown>;
 
 export function mapBook(book: IBook | BookRecord): Book {
   const data = book as BookRecord;
+  const hasEmbeddedReviews = Array.isArray(data.reviews);
+  const reviews = hasEmbeddedReviews ? (data.reviews as StoredReview[]) : [];
+  const visibleReviews = reviews.filter(
+    (review) =>
+      (!review.moderationStatus || review.moderationStatus === 'approved') &&
+      Number.isFinite(Number(review.rating)) &&
+      Number(review.rating) >= 1 &&
+      Number(review.rating) <= 5
+  );
+  const averageRating =
+    visibleReviews.length > 0
+      ? visibleReviews.reduce((total, review) => total + Number(review.rating || 0), 0) /
+        visibleReviews.length
+      : 0;
 
   return {
     id: String(data.id || data._id || ''),
@@ -22,10 +35,13 @@ export function mapBook(book: IBook | BookRecord): Book {
       data.originalPrice !== undefined && data.originalPrice !== null
         ? Number(data.originalPrice)
         : undefined,
-    rating: Number(data.rating) || 4.5,
-    reviewCount:
-      data.reviewCount !== undefined ? Number(data.reviewCount) : ((Array.isArray(data.reviews) ? data.reviews : []).length || 0),
-    reviews: Array.isArray(data.reviews) ? (data.reviews as ReviewRecord[]).map(mapReview) : [],
+    rating: hasEmbeddedReviews
+      ? Math.round(averageRating * 10) / 10
+      : Number(data.rating) || 0,
+    reviewCount: hasEmbeddedReviews
+      ? visibleReviews.length
+      : Number(data.reviewCount) || 0,
+    reviews: [],
     genre: (data.genre as Book['genre']) || 'Classic',
     stock: Number(data.stock) || 0,
     coverImage: String(data.coverImage || ''),
@@ -35,17 +51,6 @@ export function mapBook(book: IBook | BookRecord): Book {
     pages: data.pages !== undefined && data.pages !== null ? Number(data.pages) : undefined,
     publisher: data.publisher ? String(data.publisher) : undefined,
     badge: data.badge ? String(data.badge) : undefined,
-  };
-}
-
-function mapReview(review: ReviewRecord): Review {
-  return {
-    id: String(review.id || review._id || ''),
-    user: String(review.user || 'Reader'),
-    initials: String(review.initials || (review.user ? String(review.user).slice(0, 2).toUpperCase() : 'R')),
-    rating: Number(review.rating) || 5,
-    comment: String(review.comment || ''),
-    date: String(review.date || ''),
   };
 }
 

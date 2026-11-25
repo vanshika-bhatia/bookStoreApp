@@ -7,6 +7,11 @@ export interface Review {
   rating: number;
   comment: string;
   date: string;
+  moderationStatus?: 'approved' | 'pending' | 'hidden';
+  helpfulCount?: number;
+  hasVotedHelpful?: boolean;
+  hasReported?: boolean;
+  isOwn?: boolean;
 }
 
 export interface Book {

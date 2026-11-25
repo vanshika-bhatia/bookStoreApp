@@ -4,7 +4,6 @@ import {
   verifyPassword,
   sanitizeUser,
   createTokenForUser,
-  seedDemoAccounts,
 } from '@/lib/authStore';
 import { setAuthCookie } from '@/lib/authCookie';
 
@@ -17,16 +16,6 @@ export async function POST(request: Request) {
 
     if (!email || !password) {
       return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 });
-    }
-
-    // Make the documented demo accounts available on a fresh database.
-    const normalizedEmail = String(email).trim().toLowerCase();
-    if (normalizedEmail === 'customer@bookhaven.com' || normalizedEmail === 'admin@bookhaven.com') {
-      try {
-        await seedDemoAccounts();
-      } catch (seedError) {
-        console.error('[login demo seed]', seedError);
-      }
     }
 
     const user = await verifyPassword(email, password);

@@ -71,6 +71,18 @@ export const bookEndpoints = {
   create: BOOKS_ROOT,
   review: (bookId: string) =>
     `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review`,
+  reviewAction: (bookId: string, reviewId: string) =>
+    `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}`,
+  flagReview: (bookId: string, reviewId: string) =>
+    `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}/flag`,
+  helpfulReview: (bookId: string, reviewId: string) =>
+    `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}/helpful`,
+} as const;
+
+export const moderationEndpoints = {
+  reviews: `${API_ROOT}/admin/reviews`,
+  review: (reviewId: string) =>
+    `${API_ROOT}/admin/reviews/${encodeURIComponent(reviewId)}`,
 } as const;
 
 // ── Orders ───────────────────────────────────────────────────────────────────

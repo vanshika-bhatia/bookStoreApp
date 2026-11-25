@@ -7,7 +7,6 @@ import {
   Input,
   Button,
   Typography,
-  Divider,
   Alert,
   Tag,
 } from 'antd';
@@ -20,7 +19,6 @@ import {
   KeyOutlined,
   ArrowLeftOutlined,
   SendOutlined,
-  ThunderboltOutlined,
 } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
 
@@ -111,20 +109,6 @@ export const AuthModal: React.FC = () => {
     setLoading(false);
     if (res.success) {
       setResendCooldown(30);
-    }
-  };
-
-  const handleQuickDemo = (type: 'admin' | 'customer') => {
-    if (type === 'admin') {
-      loginForm.setFieldsValue({
-        email: 'admin@bookhaven.com',
-        pass: 'admin123',
-      });
-    } else {
-      loginForm.setFieldsValue({
-        email: 'customer@bookhaven.com',
-        pass: 'customer123',
-      });
     }
   };
 
@@ -225,29 +209,6 @@ export const AuthModal: React.FC = () => {
                 Sign In
               </Button>
             </Form>
-
-            <Divider plain style={{ margin: '20px 0', fontSize: '12px', color: '#8c8072' }}>
-              Quick Demo Login
-            </Divider>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-              <Button
-                size="middle"
-                icon={<ThunderboltOutlined style={{ color: '#7B5E3A' }} />}
-                onClick={() => handleQuickDemo('admin')}
-                style={{ borderRadius: '8px', fontSize: '12px', borderColor: '#d9d2c5', color: '#443c34' }}
-              >
-                Fill Manager (Admin)
-              </Button>
-              <Button
-                size="middle"
-                icon={<UserOutlined style={{ color: '#3D5A3E' }} />}
-                onClick={() => handleQuickDemo('customer')}
-                style={{ borderRadius: '8px', fontSize: '12px', borderColor: '#d9d2c5', color: '#443c34' }}
-              >
-                Fill Reader
-              </Button>
-            </div>
 
             <div style={{ textAlign: 'center', marginTop: '20px' }}>
               <Text type="secondary" style={{ fontSize: '13px', color: '#7a7065' }}>

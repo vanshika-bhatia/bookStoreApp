@@ -28,6 +28,7 @@ import {
 } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
 import { formatPrice } from '@/components/site/SiteBookCard';
+import { ReviewModerationPanel } from '@/components/ReviewModerationPanel';
 import { Order, Genre } from '@/types';
 
 const { Title, Text, Paragraph } = Typography;
@@ -361,6 +362,10 @@ export const AdminPanel: React.FC = () => {
       </Row>
 
       <Row gutter={[28, 28]}>
+        <Col span={24}>
+          <ReviewModerationPanel />
+        </Col>
+
         {/* Add New Book Form */}
         <Col xs={24} lg={9}>
           <Card

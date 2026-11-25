@@ -7,6 +7,34 @@ export interface Review {
   rating: number;
   comment: string;
   date: string;
+  moderationStatus?: 'approved' | 'pending' | 'hidden';
+  helpfulCount?: number;
+  hasVotedHelpful?: boolean;
+  hasReported?: boolean;
+  isOwn?: boolean;
+}
+
+export interface ReviewPage {
+  reviews: Review[];
+  page: number;
+  limit: number;
+  totalReviews: number;
+  totalPages: number;
+  averageRating: number | null;
+  distribution: Record<number, number>;
+  hasReviewed: boolean;
+  myReview: Review | null;
+}
+
+export interface ModerationReview {
+  id: string;
+  bookId: string;
+  bookTitle: string;
+  user: string;
+  rating: number;
+  comment: string;
+  date: string;
+  flags: { reason: string; date: string }[];
 }
 
 export interface Book {

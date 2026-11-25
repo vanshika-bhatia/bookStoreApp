@@ -303,10 +303,6 @@ Authentication:
     Requires an Authorization: Bearer <token> header; returns the user's
     profile and purchase history.
 
-  GET /api/auth/seed
-    Seeds demo accounts. This is a development convenience, not a safe
-    production endpoint; see the security notes below.
-
   GET /api/auth/inbox
     Currently a simulated in-memory email-dispatch endpoint. It is not a
     Resend inbox and does not retrieve email from Resend.
@@ -397,9 +393,9 @@ Public archive:
 --------------------------------------
 Read these before putting this application on the public internet:
 
-  - The demo seed route, GET /api/auth/seed, creates predictable demo
-    accounts and returns their demo credentials. It must not be publicly
-    available in a production deployment.
+  - Demo account seeding and public demo credentials have been removed.
+    Administrator promotion is performed by backend operators through a
+    database-backed script, not through an HTTP endpoint.
 
   - The books and orders management routes do not enforce an admin role on
     the server. Hiding a dashboard link in the UI is not security. Add

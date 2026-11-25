@@ -36,4 +36,5 @@ export function applyCorsHeaders(response: NextResponse, request: NextRequest): 
 
 export function corsPreflight(request: NextRequest): NextResponse {
   return applyCorsHeaders(new NextResponse(null, { status: 204 }), request);
+  
 }

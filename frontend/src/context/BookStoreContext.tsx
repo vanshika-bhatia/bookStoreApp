@@ -36,6 +36,7 @@ interface BookStoreContextType {
   wishlist: Set<string>;
   toggleWishlist: (bookId: string) => void;
   isInWishlist: (bookId: string) => boolean;
+  updateBook: (book: Book) => void;
   addReview: (bookId: string, rating: number, comment: string) => Promise<boolean>;
   updateProfile: (updates: {
     name?: string;
@@ -453,6 +454,15 @@ export const BookStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const isInWishlist = (bookId: string) => wishlist.has(bookId);
 
+  const updateBook = (updatedBook: Book) => {
+    setBooks((previous) =>
+      previous.map((book) => (book.id === updatedBook.id ? updatedBook : book))
+    );
+    setSelectedBook((previous) =>
+      previous?.id === updatedBook.id ? updatedBook : previous
+    );
+  };
+
   const addReview = async (bookId: string, rating: number, comment: string) => {
     if (!user) {
       setAuthModalTab('login');
@@ -745,6 +755,7 @@ export const BookStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         wishlist,
         toggleWishlist,
         isInWishlist,
+        updateBook,
         addReview,
         updateProfile,
         saveAddress,

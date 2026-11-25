@@ -27,7 +27,40 @@ export async function getCatalog(): Promise<Book[]> {
   await connectMongoDB();
   await ensureBaseSeed();
 
-  const docs = await BookModel.find().sort({ createdAt: -1 }).lean();
+  const docs = await BookModel.aggregate([
+    {
+      $set: {
+        _eligibleReviews: {
+          $filter: {
+            input: { $ifNull: ['$reviews', []] },
+            as: 'review',
+            cond: {
+              $and: [
+                {
+                  $eq: [
+                    { $ifNull: ['$$review.moderationStatus', 'approved'] },
+                    'approved',
+                  ],
+                },
+                { $gte: ['$$review.rating', 1] },
+                { $lte: ['$$review.rating', 5] },
+              ],
+            },
+          },
+        },
+      },
+    },
+    {
+      $set: {
+        rating: {
+          $ifNull: [{ $avg: '$_eligibleReviews.rating' }, 0],
+        },
+        reviewCount: { $size: '$_eligibleReviews' },
+      },
+    },
+    { $project: { reviews: 0, _eligibleReviews: 0 } },
+    { $sort: { createdAt: -1 } },
+  ]);
   const books = docs.map(mapBook);
   setCachedCatalog(books);
   return books;
@@ -113,7 +146,22 @@ export function fallbackCatalog(search?: string | null, genre?: string | null): 
       (b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
     );
   }
-  return fallback;
+  return fallback.map((book) => {
+    const visibleReviews = (book.reviews || []).filter(
+      (review) => !review.moderationStatus || review.moderationStatus === 'approved'
+    );
+    const average =
+      visibleReviews.length > 0
+        ? visibleReviews.reduce((total, review) => total + review.rating, 0) /
+          visibleReviews.length
+        : 0;
+    return {
+      ...book,
+      rating: Math.round(average * 10) / 10,
+      reviewCount: visibleReviews.length,
+      reviews: [],
+    };
+  });
 }
 
 export async function createBook(body: Record<string, unknown>) {
@@ -135,9 +183,9 @@ export async function createBook(body: Record<string, unknown>) {
     isbn: body.isbn as string,
     price: Number(body.price),
     originalPrice: body.originalPrice ? Number(body.originalPrice) : undefined,
-    rating: Number(body.rating) || 4.5,
-    reviewCount: Number(body.reviewCount) || 0,
-    reviews: (Array.isArray(body.reviews) ? body.reviews : []) as Book['reviews'],
+    rating: 0,
+    reviewCount: 0,
+    reviews: [],
     genre: (body.genre || 'Fiction') as Book['genre'],
     stock: Number(body.stock) || 10,
     description: (body.description || '') as string,

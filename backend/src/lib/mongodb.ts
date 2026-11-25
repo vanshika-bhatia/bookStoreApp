@@ -7,7 +7,7 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/bookha
 const globalForMongoose = globalThis as unknown as {
   mongooseConn?: typeof mongoose;
   mongoosePromise?: Promise<typeof mongoose>;
-};
+}
 
 async function connectMongoDB(): Promise<typeof mongoose> {
   if (globalForMongoose.mongooseConn) {
