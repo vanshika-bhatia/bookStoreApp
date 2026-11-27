@@ -71,7 +71,7 @@ export const ReviewModerationPanel: React.FC = () => {
         message.error(data.error || 'Could not delete this review.');
         return;
       }
-      if (data.book) updateBook(data.book);/
+      if (data.book) updateBook(data.book);
       //The deleted review is removed from the moderation table.
       setReviews((previous) => previous.filter((item) => item.id !== review.id));
       message.success('Review deleted.');
