@@ -232,17 +232,20 @@ export default function BookDetailPage() {
   const markHelpful = async (review: Review) => {
     if (!user) {
       beginSignIn();
-      return;
+      return;          //Without return, the function could continue and try to submit a helpful vote even though the user is not logged in.
+
     }
     if (review.hasVotedHelpful || helpfulPending.has(review.id)) return;
 
+    //This stores the review's current helpful count.
     const previousCount = review.helpfulCount || 0;
+    //Optimistic UI updating
     updateReviewInPage(review.id, (current) => ({
-      ...current,
+      ...current,     //Copies all existing properties of the review.
       helpfulCount: previousCount + 1,
       hasVotedHelpful: true,
     }));
-    setHelpfulPending((previous) => new Set(previous).add(review.id));
+    setHelpfulPending((previous) => new Set(previous).add(review.id));    //Creates a new Set by copying the previous Set.
     try {
       const { ok, data } = await bookService.markReviewHelpful(book.id, review.id);
       if (!ok || !data.review) {
@@ -257,6 +260,8 @@ export default function BookDetailPage() {
       const savedReview = data.review;
       updateReviewInPage(review.id, () => savedReview);
     } catch {
+
+      //if request fails frontend rollback the optimistic change
       updateReviewInPage(review.id, (current) => ({
         ...current,
         helpfulCount: previousCount,
@@ -275,7 +280,8 @@ export default function BookDetailPage() {
   const openFlagDialog = (review: Review) => {
     if (!user) {
       beginSignIn();
-      return;
+      return;         //Without return, the function could continue and try to submit a helpful vote even though the user is not logged in.
+
     }
     if (review.isOwn) {
       message.warning('You cannot report your own review.');

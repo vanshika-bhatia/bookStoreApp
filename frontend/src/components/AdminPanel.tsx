@@ -390,7 +390,7 @@ export const AdminPanel: React.FC = () => {
                 label={<Text strong style={{ fontSize: '13px', color: '#443c34' }}>Book Title</Text>}
                 rules={[{ required: true, message: 'Please enter title' }]}
               >
-                <Input placeholder="e.g. Sapiens" style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
+                <Input style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
               </Form.Item>
 
               <Form.Item
@@ -398,7 +398,7 @@ export const AdminPanel: React.FC = () => {
                 label={<Text strong style={{ fontSize: '13px', color: '#443c34' }}>Author</Text>}
                 rules={[{ required: true, message: 'Please enter author' }]}
               >
-                <Input placeholder="e.g. Yuval Noah Harari" style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
+                <Input  style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
               </Form.Item>
 
               <Row gutter={12}>
@@ -408,7 +408,7 @@ export const AdminPanel: React.FC = () => {
                     label={<Text strong style={{ fontSize: '13px', color: '#443c34' }}>ISBN</Text>}
                     rules={[{ required: true, message: 'Enter ISBN' }]}
                   >
-                    <Input placeholder="978-0062316097" style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
+                    <Input  style={{ borderRadius: '8px', borderColor: '#d9d2c5' }} />
                   </Form.Item>
                 </Col>
                 <Col span={12}>

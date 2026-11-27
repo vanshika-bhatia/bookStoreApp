@@ -93,7 +93,7 @@ async function getCustomer(token: string | null): Promise<{ user: IUser } | Serv
   return { user };
 }
 
-async function getAdministrator(token: string | null): Promise<{ user: IUser } | ServiceError> {
+async function getAdministrator(token: string | null): Promise<{ user: IUser } | ServiceError> {     //This describes the type of value the function will return.
   const payload = token ? verifyToken(token) : null;
   if (!payload) return { error: 'Administrator sign-in is required.', status: 401 as const };
 
@@ -445,10 +445,10 @@ export async function flagReview(
     {
       id: bookId,
       reviews: {
-        $elemMatch: {
+        $elemMatch: {   // find the matching review in review array
           id: reviewId,
-          moderationStatus: { $in: ['approved', null] },
-          'flags.userId': { $ne: userId },
+          moderationStatus: { $in: ['approved', null] },    //in means field value must match one of the value in given array
+          'flags.userId': { $ne: userId },      // ne-->not equal
         },
       },
     },
@@ -512,6 +512,8 @@ export async function markReviewHelpful(
         },
       },
     },
+
+    //$addToSet adds an element only if it doesn't already exist.  -->prevents duplicate helpful votes
     { $addToSet: { 'reviews.$[target].helpfulVoterIds': userId } },
     {
       arrayFilters: [

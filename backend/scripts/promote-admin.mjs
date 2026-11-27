@@ -79,3 +79,7 @@ promoteAdmin().catch((error) => {
   console.error('Admin promotion failed:', error instanceof Error ? error.message : error);
   process.exitCode = 1;
 });
+
+
+
+//cmnd-->npm run admin:promote -- user@gmail.com

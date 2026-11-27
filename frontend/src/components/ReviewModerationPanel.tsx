@@ -11,33 +11,34 @@ const { Text } = Typography;
 
 export const ReviewModerationPanel: React.FC = () => {
   const { updateBook } = useBookStore();
-  const [reviews, setReviews] = useState<ModerationReview[]>([]);
+  const [reviews, setReviews] = useState<ModerationReview[]>([]);     // stores list of reviews waiting for moderation   Moderation review-->typescript type means review state must be of array of moderationReview object
   const [loading, setLoading] = useState(true);
-  const [actingId, setActingId] = useState<string | null>(null);
+  const [actingId, setActingId] = useState<string | null>(null);       //This stores the ID of the review currently being moderated
 
   const loadReviews = useCallback(async () => {
-    setLoading(true);
+    setLoading(true);       //Before fetching reviews, the component enters loading state.
     try {
       const { ok, data } = await bookService.moderationList();
       if (!ok) {
-        setReviews([]);
+        setReviews([]);    // clear the review list
         message.error(data.error || 'Could not load flagged reviews.');
         return;
       }
-      setReviews(data.reviews || []);
+      setReviews(data.reviews || []);    //If the API returns reviews, they are stored in state otherwise uses an empty array
     } catch {
       message.error('Network error while loading flagged reviews.');
     } finally {
-      setLoading(false);
+      setLoading(false);      //the loading state is reset.
     }
   }, []);
 
-  useEffect(() => {
-    void loadReviews();
-  }, [loadReviews]);
+  //responsible for loading the moderation list when the component is mounted.
+  useEffect(() => {          //load reviews when component appears
+    void loadReviews();    //returns a Promise because it is an async function.
+  }, [loadReviews]);         //Dependency array
 
   const moderate = async (review: ModerationReview, decision: 'approve' | 'hide') => {
-    setActingId(review.id);
+    setActingId(review.id);          //This stores the ID of the review being processed
     try {
       const { ok, data } = await bookService.moderateReview(
         review.bookId,
@@ -49,6 +50,7 @@ export const ReviewModerationPanel: React.FC = () => {
         return;
       }
       if (data.book) updateBook(data.book);
+      // updating state based on its previous value.
       setReviews((previous) => previous.filter((item) => item.id !== review.id));
       message.success(decision === 'approve' ? 'Review approved.' : 'Review hidden.');
     } catch {
@@ -69,13 +71,14 @@ export const ReviewModerationPanel: React.FC = () => {
         message.error(data.error || 'Could not delete this review.');
         return;
       }
-      if (data.book) updateBook(data.book);
+      if (data.book) updateBook(data.book);/
+      //The deleted review is removed from the moderation table.
       setReviews((previous) => previous.filter((item) => item.id !== review.id));
       message.success('Review deleted.');
     } catch {
       message.error('Network error while deleting the review.');
     } finally {
-      setActingId(null);
+      setActingId(null);      //Reset loading state
     }
   };
 
