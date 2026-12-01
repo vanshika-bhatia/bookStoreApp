@@ -3,15 +3,15 @@ import Google from 'next-auth/providers/google';
 import { findOrCreateOAuthUser, OAuthProviderId } from '@/lib/oauthUser';
 
 /**
- * Auth.js is used only as the OAuth broker (Google / Facebook).
- *
- * The rest of the application keeps using its existing `bookhaven_auth` JWT
- * cookie. After Auth.js completes the provider handshake, `/api/auth/oauth-bridge`
- * mints that existing cookie, so password login and every protected API keep
- * working unchanged.
- *
- * Deliberately no database adapter: the app already has one Mongoose User model
- * and no duplicate user/account collections are created.
+  Auth.js is used only as the OAuth broker (Google / Facebook).
+
+The rest of the application keeps using its existing `bookhaven_auth` JWT
+cookie. After Auth.js completes the provider handshake, `/api/auth/oauth-bridge`
+  mints that existing cookie, so password login and every protected API keep
+working unchanged.
+
+Deliberately no database adapter: the app already has one Mongoose User model
+and no duplicate user/account collections are created.
  */
 
 const AUTH_SECRET =

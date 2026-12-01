@@ -7,7 +7,7 @@ import { sendVerificationEmail, sendPasswordResetEmail } from '@/lib/resend';
 import { sanitizeUser as mapUser } from '@/lib/mappers';
 import { Address, User } from '@/types';
 
-// ── Helper: Map Mongoose doc → safe User type ─────────
+//  Map Mongoose doc -> safe User type 
 export function sanitizeUser(user: IUser): User & { token?: string } {
   return mapUser(user);
 }
