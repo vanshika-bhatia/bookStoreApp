@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -8,6 +9,9 @@ import { useBookStore } from '@/context/BookStoreContext';
 
 export const formatPrice = (value: number) =>
   `Rs. ${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
+
+// Fallback image for unavailable book covers
+const FALLBACK_IMAGE = '/images/book-placeholder.png';
 
 export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
   const router = useRouter();
@@ -26,7 +30,19 @@ export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
         onKeyDown={(event) => event.key === 'Enter' && openBook()}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={book.coverImage} alt={book.title} loading="lazy" />
+        <img
+          src={book.coverImage || FALLBACK_IMAGE}
+          alt={book.title}
+          loading="lazy"
+          onError={(event) => {
+            const img = event.currentTarget;
+
+            if (img.src !== new URL(FALLBACK_IMAGE, window.location.origin).href) {
+              img.src = FALLBACK_IMAGE;
+            }
+          }}
+        />
+
         <button
           type="button"
           className={`book-card__wish ${isInWishlist(book.id) ? 'is-active' : ''}`}
@@ -38,6 +54,7 @@ export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
         >
           {isInWishlist(book.id) ? <HeartFilled /> : <HeartOutlined />}
         </button>
+
         <button
           type="button"
           className="book-card__quick"
@@ -57,7 +74,9 @@ export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
           <span className="rating-chip">
             {book.rating.toFixed(1)} <StarFilled />
           </span>
-          <span className="review-count">({book.reviewCount ?? book.reviews?.length ?? 0})</span>
+          <span className="review-count">
+            ({book.reviewCount ?? book.reviews?.length ?? 0})
+          </span>
         </div>
         <div className="book-card__price-row">
           <span className="price">{formatPrice(book.price)}</span>

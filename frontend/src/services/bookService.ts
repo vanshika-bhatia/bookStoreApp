@@ -7,6 +7,9 @@ import type { Book, ModerationReview, Review, ReviewPage } from '@/types';
 export interface BookListResponse {
   books?: Book[];
   total?: number;
+  page?: number;
+  limit?: number;
+  totalPages?: number;
   error?: string;
 }
 
