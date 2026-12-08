@@ -19,10 +19,10 @@ export default function HomePage() {
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searchHasMore, setSearchHasMore] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const requestGenerationRef = useRef(0);
-  const loadingGenerationRef = useRef<number | null>(null);
-  const nextSearchPageRef = useRef(1);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);          //Points to the bottom element that we observe
+  const requestGenerationRef = useRef(0);                         //Identifies the current search request generation      
+  const loadingGenerationRef = useRef<number | null>(null);           //Tracks which generation currently has a request running
+  const nextSearchPageRef = useRef(1);     //used for infinite scrolling
   const searchHasMoreRef = useRef(false);
   const activeSearchKeyRef = useRef<string | null>(null);
   const searchActive = Boolean(filters.searchQuery.trim());

@@ -6,7 +6,7 @@ import { SearchOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
 import { GENRE_LIST } from '@/data/initialBooks';
 
-export const FilterBar: React.FC = () => {
+export const FilterBar: React.FC = () => {    // use react ka functional component
   const { filters, setFilters, filteredBooks, books } = useBookStore();
 
   const handleReset = () => {

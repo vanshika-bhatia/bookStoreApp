@@ -1,29 +1,25 @@
-/**
- * Centralised API endpoint configuration.
- *
- * This file contains ONLY paths and URL builders. It must never perform a
- * network request — all request logic lives in `src/services/*`.
- *
- * Backend handlers stay where Next.js expects them (`src/app/api/**\/route.ts`).
- * This file is the single frontend source of truth for those paths.
- */
-
 const API_ROOT = '/api';
 
 type QueryValue = string | number | undefined | null;
 
-/** Append only the query parameters that actually have a value. */
-function withQuery(path: string, params: Record<string, QueryValue>): string {
+// Adds query parameters only when they have values.
+function withQuery(
+  path: string,
+  params: Record<string, QueryValue>
+): string {
   const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value === undefined || value === null || value === '') continue;
-    search.set(key, String(value));
-  }
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      search.set(key, String(value));
+    }
+  });
+
   const query = search.toString();
   return query ? `${path}?${query}` : path;
 }
 
-// ── Authentication ───────────────────────────────────────────────────────────
+// Authentication
 const AUTH_ROOT = `${API_ROOT}/auth`;
 
 export const authEndpoints = {
@@ -34,26 +30,21 @@ export const authEndpoints = {
   forgotPassword: `${AUTH_ROOT}/forgot-password`,
   resetPassword: `${AUTH_ROOT}/reset-password`,
   logout: `${AUTH_ROOT}/logout`,
-  /** Dev-only email log. Supports `?email=` on the server, unused by the UI. */
   inbox: `${AUTH_ROOT}/inbox`,
   oauthStatus: `${AUTH_ROOT}/oauth-status`,
-  /** Auth.js handshake completion; mints the existing `bookhaven_auth` JWT. */
   oauthBridge: (next = '/') =>
     withQuery(`${AUTH_ROOT}/oauth-bridge`, { next }),
-  /** Backend OAuth entry point (top-level GET so cross-site cookies work). */
-  googleSignIn: (next = '/') => withQuery(`${AUTH_ROOT}/social/google`, { next }),
-  /** Dev utility that seeds the demo accounts. No UI caller. */
+  googleSignIn: (next = '/') =>
+    withQuery(`${AUTH_ROOT}/social/google`, { next }),
   seed: `${AUTH_ROOT}/seed`,
 } as const;
 
-// ── User / Profile ───────────────────────────────────────────────────────────
-// `GET` reads the profile + purchase history, `PATCH` updates profile,
-// addresses and the persisted wishlist.
+// User Profile
 export const userEndpoints = {
   profile: `${AUTH_ROOT}/profile`,
 } as const;
 
-// ── Books ────────────────────────────────────────────────────────────────────
+// Books
 const BOOKS_ROOT = `${API_ROOT}/books`;
 
 export interface BookListQuery {
@@ -67,31 +58,59 @@ export interface BookListQuery {
 }
 
 export const bookEndpoints = {
-  list: (params: BookListQuery = {}) => withQuery(BOOKS_ROOT, { ...params }),
+  list: (params: BookListQuery = {}) =>
+    withQuery(BOOKS_ROOT, { ...params }),
+
   create: BOOKS_ROOT,
+
   review: (bookId: string) =>
     `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review`,
+
   reviewAction: (bookId: string, reviewId: string) =>
     `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}`,
+
   flagReview: (bookId: string, reviewId: string) =>
     `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}/flag`,
+
   helpfulReview: (bookId: string, reviewId: string) =>
     `${BOOKS_ROOT}/${encodeURIComponent(bookId)}/review/${encodeURIComponent(reviewId)}/helpful`,
 } as const;
 
+// Admin Review Moderation
 export const moderationEndpoints = {
   reviews: `${API_ROOT}/admin/reviews`,
   review: (reviewId: string) =>
     `${API_ROOT}/admin/reviews/${encodeURIComponent(reviewId)}`,
 } as const;
 
-// ── Orders ───────────────────────────────────────────────────────────────────
-// One path, three verbs: GET (queue), POST (place order), PATCH (status).
+// Orders
 export const orderEndpoints = {
   base: `${API_ROOT}/orders`,
 } as const;
 
-// ── External catalogue proxies ───────────────────────────────────────────────
+// Shared Carts
+const SHARED_CARTS_ROOT = `${API_ROOT}/shared-carts`;
+
+export const sharedCartEndpoints = {
+  base: SHARED_CARTS_ROOT,
+
+  cart: (cartId: string) =>
+    `${SHARED_CARTS_ROOT}/${encodeURIComponent(cartId)}`,
+
+  members: (cartId: string) =>
+    `${SHARED_CARTS_ROOT}/${encodeURIComponent(cartId)}/members`,
+
+  items: (cartId: string) =>
+    `${SHARED_CARTS_ROOT}/${encodeURIComponent(cartId)}/items`,
+
+  item: (cartId: string, bookId: string) =>
+    `${SHARED_CARTS_ROOT}/${encodeURIComponent(cartId)}/items/${encodeURIComponent(bookId)}`,
+
+  checkout: (cartId: string) =>
+    `${SHARED_CARTS_ROOT}/${encodeURIComponent(cartId)}/checkout`,
+} as const;
+
+// External Catalogue
 const CATALOG_ROOT = `${API_ROOT}/catalog`;
 
 export const catalogEndpoints = {
@@ -103,7 +122,6 @@ export const catalogEndpoints = {
   } = {}) => {
     const path = withQuery(`${CATALOG_ROOT}/gutendex`, {
       search: params.search,
-      // "all" means "no language filter" in the UI.
       languages:
         params.languages && params.languages !== 'all'
           ? params.languages
@@ -111,7 +129,7 @@ export const catalogEndpoints = {
       page: params.page,
       next: params.next,
     });
-    // Preserve the original default when no filters are supplied.
+
     return path === `${CATALOG_ROOT}/gutendex`
       ? `${CATALOG_ROOT}/gutendex?languages=en`
       : path;
@@ -140,14 +158,5 @@ export const catalogEndpoints = {
     }),
 } as const;
 
-/**
- * Cart and Wishlist have no REST endpoints in this project.
- *
- * - Cart lives entirely in `localStorage` (`bookhaven_cart:<userId>`).
- * - Wishlist is stored in `localStorage` and persisted through
- *   `PATCH /api/auth/profile` with `{ wishlist: [...] }`
- *   (see `userEndpoints.profile`).
- *
- * No constants are declared here because inventing `/api/cart` or
- * `/api/wishlist` paths would create endpoints that do not exist.
- */
+// Personal cart uses localStorage.
+// Wishlist is saved through PATCH /api/auth/profile.

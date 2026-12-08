@@ -5,7 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useBookStore } from '@/context/BookStoreContext';
 import { StoreShell } from '@/components/site/StoreShell';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import {
+  FALLBACK_IMAGE,
+  formatPrice,
+  handleBookCoverError,
+} from '@/components/site/SiteBookCard';
 
 export default function OrdersPage() {
   const router = useRouter();
@@ -51,7 +55,11 @@ export default function OrdersPage() {
                   <div className="order-card__thumb">
                     {first ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={first.book.coverImage} alt={first.book.title} />
+                      <img
+                        src={first.book.coverImage || FALLBACK_IMAGE}
+                        alt={first.book.title}
+                        onError={handleBookCoverError}
+                      />
                     ) : null}
                   </div>
                   <div className="order-card__details">

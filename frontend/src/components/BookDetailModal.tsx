@@ -3,6 +3,10 @@
 import React from 'react';
 import { Modal, Row, Col, Typography, Tag, Rate, Button, Divider, Space, Descriptions } from 'antd';
 import { ShoppingCartOutlined, HeartOutlined, HeartFilled } from '@ant-design/icons';
+import {
+  FALLBACK_IMAGE,
+  handleBookCoverError,
+} from '@/components/site/SiteBookCard';
 import { useBookStore } from '@/context/BookStoreContext';
 
 const { Title, Text, Paragraph } = Typography;
@@ -37,13 +41,10 @@ export const BookDetailModal: React.FC = () => {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={selectedBook.coverImage}
+              src={selectedBook.coverImage || FALLBACK_IMAGE}
               alt={selectedBook.title}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              onError={(e) => {
-                (e.target as HTMLImageElement).src =
-                  'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80';
-              }}
+              onError={handleBookCoverError}
             />
           </div>
         </Col>

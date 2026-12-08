@@ -2,12 +2,18 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Input, Modal, Spin, message } from 'antd';
+import { Input, Modal, Select, Spin, message } from 'antd';
 import { HeartFilled, HeartOutlined, StarFilled } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
 import { StoreShell } from '@/components/site/StoreShell';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import {
+  FALLBACK_IMAGE,
+  formatPrice,
+  handleBookCoverError,
+} from '@/components/site/SiteBookCard';
 import { bookService } from '@/services/bookService';
+import { sharedCartService } from '@/services/sharedCartService';
+import type { SharedCart } from '@/services/sharedCartService';
 import type { Review } from '@/types';
 
 const REVIEW_PAGE_SIZE = 5;
@@ -45,6 +51,10 @@ export default function BookDetailPage() {
   const [flaggingReviewId, setFlaggingReviewId] = useState<string | null>(null);
   const [flagReason, setFlagReason] = useState('');
   const [flagSubmitting, setFlagSubmitting] = useState(false);
+  const [sharedCarts, setSharedCarts] = useState<SharedCart[]>([]);
+  const [selectedSharedCartId, setSelectedSharedCartId] = useState('');
+  const [sharedCartDialogOpen, setSharedCartDialogOpen] = useState(false);
+  const [sharedCartBusy, setSharedCartBusy] = useState(false);
 
   const refreshReviews = useCallback(() => {
     setReviewPage(1);
@@ -148,6 +158,55 @@ export default function BookDetailPage() {
     setAuthModalTab('login');
     setIsAuthModalOpen(true);
     message.warning('Please sign in to continue.');
+  };
+
+  const openSharedCartPicker = async () => {
+    if (!user) {
+      beginSignIn();
+      return;
+    }
+    if (!book || book.stock <= 0) return;
+
+    setSharedCartBusy(true);
+    try {
+      const result = await sharedCartService.list();
+      if (!result.ok) {
+        throw new Error(result.data.error || `Unable to load shared carts (${result.status}).`);
+      }
+
+      const availableCarts = result.data.carts || [];
+      if (availableCarts.length === 0) {
+        message.info('Create or join a shared cart before adding books.');
+        router.push('/shared-cart');
+        return;
+      }
+
+      setSharedCarts(availableCarts);
+      setSelectedSharedCartId(availableCarts[0].id);
+      setSharedCartDialogOpen(true);
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : 'Unable to load shared carts.');
+    } finally {
+      setSharedCartBusy(false);
+    }
+  };
+
+  const addBookToSharedCart = async () => {
+    if (!book || !selectedSharedCartId) return;
+
+    setSharedCartBusy(true);
+    try {
+      const result = await sharedCartService.addBook(selectedSharedCartId, book.id);
+      if (!result.ok) {
+        throw new Error(result.data.error || `Unable to add book (${result.status}).`);
+      }
+      setSharedCartDialogOpen(false);
+      message.success(`Added "${book.title}" to the shared cart.`);
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : 'Unable to add book to shared cart.');
+    } finally {
+      setSharedCartBusy(false);
+    }
   };
 
   const submitReview = async () => {
@@ -327,7 +386,11 @@ export default function BookDetailPage() {
           <div className="product-gallery">
             <div className="product-gallery__main">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={book.coverImage} alt={book.title} />
+              <img
+                src={book.coverImage || FALLBACK_IMAGE}
+                alt={book.title}
+                onError={handleBookCoverError}
+              />
             </div>
             <div className="product-gallery__thumbs">
               <button
@@ -336,7 +399,11 @@ export default function BookDetailPage() {
                 aria-label="View book cover"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={book.coverImage} alt="" />
+                <img
+                  src={book.coverImage || FALLBACK_IMAGE}
+                  alt=""
+                  onError={handleBookCoverError}
+                />
               </button>
             </div>
 
@@ -348,6 +415,15 @@ export default function BookDetailPage() {
                 onClick={() => addToCart(book)}
               >
                 Add to bag
+              </button>
+
+              <button
+                type="button"
+                className="btn btn--outline"
+                disabled={outOfStock || sharedCartBusy}
+                onClick={() => void openSharedCartPicker()}
+              >
+                {sharedCartBusy ? 'Please wait...' : 'Add to shared cart'}
               </button>
 
               <button
@@ -621,6 +697,27 @@ export default function BookDetailPage() {
           </div>
         </div>
       </div>
+      <Modal
+        title="Add book to shared cart"
+        open={sharedCartDialogOpen}
+        onCancel={() => setSharedCartDialogOpen(false)}
+        onOk={() => void addBookToSharedCart()}
+        okText="Add book"
+        confirmLoading={sharedCartBusy}
+        okButtonProps={{ disabled: !selectedSharedCartId }}
+      >
+        <p>Select which shared cart should receive this book.</p>
+        <Select
+          value={selectedSharedCartId || undefined}
+          onChange={setSelectedSharedCartId}
+          options={sharedCarts.map((cart) => ({
+            value: cart.id,
+            label: `${cart.ownerId === user?.id ? 'Owned by you' : `Owned by ${cart.owner.name}`} · ${cart.id.slice(-6)}`,
+          }))}
+          style={{ width: '100%' }}
+          aria-label="Select shared cart"
+        />
+      </Modal>
       <Modal
         title="Report this review"
         open={Boolean(flaggingReviewId)}

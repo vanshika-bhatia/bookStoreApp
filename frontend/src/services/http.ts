@@ -31,6 +31,7 @@ export async function apiRequest<T = unknown>(
   const config: AxiosRequestConfig = {
     url,
     method: method as AxiosRequestConfig['method'],
+    signal: init?.signal ?? undefined,
   };
 
   if (init?.body) {

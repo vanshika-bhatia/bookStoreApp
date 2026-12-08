@@ -11,7 +11,14 @@ export const formatPrice = (value: number) =>
   `Rs. ${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 
 // Fallback image for unavailable book covers
-const FALLBACK_IMAGE = '/images/book-placeholder.png';
+export const FALLBACK_IMAGE = '/images/book-placeholder.png';
+
+export const handleBookCoverError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+  const fallbackUrl = new URL(FALLBACK_IMAGE, window.location.origin).href;
+  if (event.currentTarget.src !== fallbackUrl) {
+    event.currentTarget.src = FALLBACK_IMAGE;
+  }
+};
 
 export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
   const router = useRouter();
@@ -34,13 +41,7 @@ export const SiteBookCard: React.FC<{ book: Book }> = ({ book }) => {
           src={book.coverImage || FALLBACK_IMAGE}
           alt={book.title}
           loading="lazy"
-          onError={(event) => {
-            const img = event.currentTarget;
-
-            if (img.src !== new URL(FALLBACK_IMAGE, window.location.origin).href) {
-              img.src = FALLBACK_IMAGE;
-            }
-          }}
+          onError={handleBookCoverError}
         />
 
         <button

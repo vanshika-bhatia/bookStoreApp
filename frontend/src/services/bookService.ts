@@ -33,6 +33,17 @@ export const bookService = {
   list: (params: BookListQuery = {}): Promise<ApiResult<BookListResponse>> =>
     apiRequest<BookListResponse>(bookEndpoints.list(params)),
 
+  /** Search paginated title/author matches for header autocomplete. */
+  suggestions: (
+    query: string,
+    page: number,
+    signal?: AbortSignal
+  ): Promise<ApiResult<BookListResponse>> =>
+    apiRequest<BookListResponse>(
+      bookEndpoints.list({ search: query, page, limit: 20 }),
+      { signal }
+    ),
+
   /** Add a title to the inventory (`POST /api/books`). */
   create: (book: Omit<Book, 'id'>): Promise<ApiResult<BookResponse>> =>
     apiRequest<BookResponse>(bookEndpoints.create, {
