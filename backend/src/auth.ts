@@ -35,15 +35,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientSecret: process.env.AUTH_GOOGLE_SECRET || '',
       authorization: {
         params: {
-          prompt: 'select_account',
-          access_type: 'online',
+          prompt: 'select_account',      //Asks the user to select a Google account.
+          access_type: 'online',         //Requests online access rather than offline refresh-token access
         },
       },
     }),
   ],
   callbacks: {
     async signIn({ user, account, profile }) {
-      if (!account || (account.provider !== 'google' && account.provider !== 'facebook')) {
+      if (!account || (account.provider !== 'google')) {
         return false;
       }
 
@@ -88,3 +88,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 });
+
+
+
+/*                FLOW
+          User clicks Continue with Google
+          Auth.js starts Google OAuth
+          Google authenticates the user
+          signIn callback checks the user
+          jwt callback calls findOrCreateOAuthUser()
+          session callback adds user ID and role
+          oauth-bridge creates your existing JWT cookie
+*/
