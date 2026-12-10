@@ -6,7 +6,7 @@ import { ShoppingCartOutlined, HeartOutlined, HeartFilled } from '@ant-design/ic
 import {
   FALLBACK_IMAGE,
   handleBookCoverError,
-} from '@/components/site/SiteBookCard';
+} from '@/components/SiteBookCard';
 import { useBookStore } from '@/context/BookStoreContext';
 
 const { Title, Text, Paragraph } = Typography;

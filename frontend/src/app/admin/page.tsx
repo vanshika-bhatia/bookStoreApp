@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 import { AdminPanel } from '@/components/AdminPanel';
 
 export default function AdminPage() {
@@ -19,7 +19,7 @@ export default function AdminPage() {
 
   if (user.role !== 'admin') {
     return (
-      <StoreShell crumbs={[{ label: 'Admin' }]}>
+      <PageLayout crumbs={[{ label: 'Admin' }]}>
         <div className="site-container empty-state">
           <div className="empty-state__title">Administrator access only</div>
           <div className="empty-state__text">Sign in with an admin account to manage the store.</div>
@@ -27,15 +27,15 @@ export default function AdminPage() {
             Back to store
           </Link>
         </div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
   return (
-    <StoreShell crumbs={[{ label: 'Admin Dashboard' }]}>
+    <PageLayout crumbs={[{ label: 'Admin Dashboard' }]}>
       <div className="site-container admin-page">
         <AdminPanel />
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

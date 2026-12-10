@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const StoreFooter: React.FC = () => (
+export const Footer: React.FC = () => (
   <footer className="store-footer">
     <div className="site-container store-footer__inner">
       <span>Copyright © 2020, Bookstore Private Limited. All Rights Reserved</span>

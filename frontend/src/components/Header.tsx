@@ -25,7 +25,7 @@ import { bookService } from '@/services/bookService';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { Book } from '@/types';
 
-export const StoreHeader: React.FC = () => {
+export const Header: React.FC = () => {
   const router = useRouter();
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const suggestionsListRef = useRef<HTMLDivElement>(null);

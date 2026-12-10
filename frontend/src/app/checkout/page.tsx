@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { message } from 'antd';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
-import { CheckoutSteps } from '@/components/site/CheckoutSteps';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import { PageLayout } from '@/components/PageLayout';
+import { CheckoutSteps } from '@/components/CheckoutSteps';
+import { formatPrice } from '@/components/SiteBookCard';
 import { Address } from '@/types';
 
 type CheckoutStage = 'address' | 'summary';
@@ -96,7 +96,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <StoreShell crumbs={[{ label: 'My cart', href: '/cart' }, { label: 'Checkout' }]}>
+    <PageLayout crumbs={[{ label: 'My cart', href: '/cart' }, { label: 'Checkout' }]}>
       <div className="site-container checkout-page">
         <CheckoutSteps current={stage} />
         <div className="cart-head checkout-page__title">
@@ -230,6 +230,6 @@ export default function CheckoutPage() {
           </>
         )}
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

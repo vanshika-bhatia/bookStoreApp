@@ -11,8 +11,8 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import { PageLayout } from '@/components/PageLayout';
+import { formatPrice } from '@/components/SiteBookCard';
 import { Address } from '@/types';
 
 const emptyAddress: Address = {
@@ -97,7 +97,7 @@ export default function CartPage() {
     : '';
 
   return (
-    <StoreShell crumbs={[{ label: 'My cart' }]}>
+    <PageLayout crumbs={[{ label: 'My cart' }]}>
       <div className="site-container cart-page">
         <div className="cart-page__content">
           {cart.length === 0 ? (
@@ -363,6 +363,6 @@ export default function CartPage() {
           )}
         </div>
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

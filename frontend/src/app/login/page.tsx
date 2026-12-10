@@ -5,8 +5,8 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-import { AuthLayout } from '@/components/site/AuthLayout';
-import { SocialAuthButtons } from '@/components/site/SocialAuthButtons';
+import { AuthLayout } from '@/components/AuthLayout';
+import { SocialAuthButtons } from '@/components/SocialAuthButtons';
 import { useBookStore } from '@/context/BookStoreContext';
 
 import {

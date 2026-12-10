@@ -5,12 +5,12 @@ import { useParams, useRouter } from 'next/navigation';
 import { Input, Modal, Select, Spin, message } from 'antd';
 import { HeartFilled, HeartOutlined, StarFilled } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 import {
   FALLBACK_IMAGE,
   formatPrice,
   handleBookCoverError,
-} from '@/components/site/SiteBookCard';
+} from '@/components/SiteBookCard';
 import { bookService } from '@/services/bookService';
 import { sharedCartService } from '@/services/sharedCartService';
 import type { SharedCart } from '@/services/sharedCartService';
@@ -101,17 +101,17 @@ export default function BookDetailPage() {
 
   if (catalogLoading && !book) {
     return (
-      <StoreShell crumbs={[{ label: 'Book' }]}>
+      <PageLayout crumbs={[{ label: 'Book' }]}>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '120px 0' }}>
           <Spin size="large" />
         </div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
   if (!book) {
     return (
-      <StoreShell crumbs={[{ label: 'Book' }]}>
+      <PageLayout crumbs={[{ label: 'Book' }]}>
         <div className="site-container empty-state">
           <div className="empty-state__title">Book not found</div>
           <div className="empty-state__text">This title may have been removed from the catalogue.</div>
@@ -119,7 +119,7 @@ export default function BookDetailPage() {
             Back to books
           </button>
         </div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
@@ -209,6 +209,8 @@ export default function BookDetailPage() {
     }
   };
 
+
+  //post a review
   const submitReview = async () => {
     if (!user) {
       beginSignIn();
@@ -380,7 +382,7 @@ export default function BookDetailPage() {
   };
 
   return (
-    <StoreShell crumbs={[{ label: `Book(${String(bookNumber).padStart(2, '0')})` }]}>
+    <PageLayout crumbs={[{ label: `Book(${String(bookNumber).padStart(2, '0')})` }]}>
       <div className="site-container product-page">
         <div className="product-layout">
           <div className="product-gallery">
@@ -740,6 +742,6 @@ export default function BookDetailPage() {
           aria-label="Reason for reporting"
         />
       </Modal>
-    </StoreShell>
+    </PageLayout>
   );
 }

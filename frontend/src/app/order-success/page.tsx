@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 
 export default function OrderSuccessPage() {
   const [orderId, setOrderId] = useState('123456');
@@ -14,7 +14,7 @@ export default function OrderSuccessPage() {
   }, []);
 
   return (
-    <StoreShell>
+    <PageLayout>
       <div className="site-container">
         <div className="success-page">
           <div className="success-celebration" aria-hidden="true">
@@ -78,6 +78,6 @@ export default function OrderSuccessPage() {
           </div>
         </div>
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

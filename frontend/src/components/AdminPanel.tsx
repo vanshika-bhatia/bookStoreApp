@@ -27,7 +27,7 @@ import {
   LockOutlined,
 } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import { formatPrice } from '@/components/SiteBookCard';
 import { ReviewModerationPanel } from '@/components/ReviewModerationPanel';
 import { Order, Genre } from '@/types';
 

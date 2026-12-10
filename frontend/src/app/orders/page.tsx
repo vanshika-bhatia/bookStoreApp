@@ -4,12 +4,12 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 import {
   FALLBACK_IMAGE,
   formatPrice,
   handleBookCoverError,
-} from '@/components/site/SiteBookCard';
+} from '@/components/SiteBookCard';
 
 export default function OrdersPage() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function OrdersPage() {
   );
 
   return (
-    <StoreShell crumbs={[{ label: 'My Order' }]}>
+    <PageLayout crumbs={[{ label: 'My Order' }]}>
       <div className="site-container orders-page">
         {mine.length === 0 ? (
           <div className="empty-state">
@@ -93,6 +93,6 @@ export default function OrdersPage() {
           </div>
         )}
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

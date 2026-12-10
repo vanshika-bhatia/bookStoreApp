@@ -1,19 +1,19 @@
 import React from 'react';
 import Link from 'next/link';
-import { StoreHeader } from './StoreHeader';
-import { StoreFooter } from './StoreFooter';
+import { Header } from './Header';
+import { Footer } from './Footer';
 
 export interface Crumb {
   label: string;
   href?: string;
 }
 
-export const StoreShell: React.FC<{ crumbs?: Crumb[]; children: React.ReactNode }> = ({
+export const PageLayout: React.FC<{ crumbs?: Crumb[]; children: React.ReactNode }> = ({
   crumbs = [],
   children,
 }) => (
   <div className="app-shell">
-    <StoreHeader />
+    <Header />
     {crumbs.length > 0 && (
       <div className="site-container breadcrumb">
         <Link href="/">Home</Link>
@@ -30,6 +30,6 @@ export const StoreShell: React.FC<{ crumbs?: Crumb[]; children: React.ReactNode 
       </div>
     )}
     <main className="app-main">{children}</main>
-    <StoreFooter />
+    <Footer />
   </div>
 );

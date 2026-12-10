@@ -288,6 +288,7 @@ export async function addReview(
   const customer = await getCustomer(token);
   if ('error' in customer) return customer;
 
+  //Rating aur comment validate karta hai
   const validated = validateReview(body);
   if ('error' in validated) return validated;
 

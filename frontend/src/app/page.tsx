@@ -3,8 +3,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Spin } from 'antd';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
-import { SiteBookCard } from '@/components/site/SiteBookCard';
+import { PageLayout } from '@/components/PageLayout';
+import { SiteBookCard } from '@/components/SiteBookCard';
 import { bookService } from '@/services/bookService';
 import type { Book } from '@/types';
 
@@ -156,7 +156,7 @@ export default function HomePage() {
   );
 
   return (
-    <StoreShell>
+    <PageLayout>
       <div className="site-container">
         <div className="home-toolbar">
           <div className="home-toolbar__left">
@@ -273,6 +273,6 @@ export default function HomePage() {
           </nav>
         )}
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

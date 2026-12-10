@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { message } from 'antd';
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 import {
   FALLBACK_IMAGE,
   formatPrice,
   handleBookCoverError,
-} from '@/components/site/SiteBookCard';
+} from '@/components/SiteBookCard';
 import { useBookStore } from '@/context/BookStoreContext';
 import {
   sharedCartService,
@@ -209,22 +209,22 @@ export default function SharedCartPage() {
 
   if (!authReady || initialLoading) {
     return (
-      <StoreShell crumbs={[{ label: 'Shared cart' }]}>
+      <PageLayout crumbs={[{ label: 'Shared cart' }]}>
         <div className="site-container cart-page"><p role="status">Loading shared carts...</p></div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
   if (!user) {
     return (
-      <StoreShell crumbs={[{ label: 'Shared cart' }]}>
+      <PageLayout crumbs={[{ label: 'Shared cart' }]}>
         <div className="site-container cart-page">
           <div className="empty-state">
             <div className="empty-state__title">Sign in to use shared carts</div>
             <Link href="/login" className="btn btn--maroon">Login / Signup</Link>
           </div>
         </div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
@@ -235,7 +235,7 @@ export default function SharedCartPage() {
   ) || 0;
 
   return (
-    <StoreShell crumbs={[{ label: 'Shared cart' }]}>
+    <PageLayout crumbs={[{ label: 'Shared cart' }]}>
       <div className="site-container cart-page">
         <div className="cart-page__content">
           <section className="cart-panel shared-cart-panel">
@@ -414,6 +414,6 @@ export default function SharedCartPage() {
           )}
         </div>
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

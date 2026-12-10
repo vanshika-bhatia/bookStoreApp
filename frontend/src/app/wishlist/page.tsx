@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { DeleteOutlined } from '@ant-design/icons';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
-import { formatPrice } from '@/components/site/SiteBookCard';
+import { PageLayout } from '@/components/PageLayout';
+import { formatPrice } from '@/components/SiteBookCard';
 
 export default function WishlistPage() {
   const { user, authReady, wishlist, books, toggleWishlist } = useBookStore();
@@ -16,7 +16,7 @@ export default function WishlistPage() {
 
   if (!user) {
     return (
-      <StoreShell crumbs={[{ label: 'My Wishlist' }]}>
+      <PageLayout crumbs={[{ label: 'My Wishlist' }]}>
         <div className="site-container login-required">
           <h1 className="login-required__title">PLEASE LOG IN</h1>
           <p className="login-required__text">Login to view items in your wishlist.</p>
@@ -35,12 +35,12 @@ export default function WishlistPage() {
             </Link>
           </div>
         </div>
-      </StoreShell>
+      </PageLayout>
     );
   }
 
   return (
-    <StoreShell crumbs={[{ label: 'My Wishlist' }]}>
+    <PageLayout crumbs={[{ label: 'My Wishlist' }]}>
       <div className="site-container wishlist-page">
         <section className="wishlist-panel">
           <h1 className="wishlist-panel__heading">
@@ -88,6 +88,6 @@ export default function WishlistPage() {
           )}
         </section>
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }

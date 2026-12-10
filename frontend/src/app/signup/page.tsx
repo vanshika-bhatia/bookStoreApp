@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AuthLayout } from '@/components/site/AuthLayout';
+import { AuthLayout } from '@/components/AuthLayout';
 import { useBookStore } from '@/context/BookStoreContext';
 
 export default function SignupPage() {

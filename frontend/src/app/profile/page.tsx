@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { message } from 'antd';
 import { useBookStore } from '@/context/BookStoreContext';
-import { StoreShell } from '@/components/site/StoreShell';
+import { PageLayout } from '@/components/PageLayout';
 import { Address } from '@/types';
 
 const emptyAddress: Address = {
@@ -83,7 +83,7 @@ export default function ProfilePage() {
   };
 
   return (
-    <StoreShell crumbs={[{ label: 'Profile' }]}>
+    <PageLayout crumbs={[{ label: 'Profile' }]}>
       <div className="site-container profile-page">
         <div className="profile-panel">
           <section className="profile-section">
@@ -281,6 +281,6 @@ export default function ProfilePage() {
           </section>
         </div>
       </div>
-    </StoreShell>
+    </PageLayout>
   );
 }
