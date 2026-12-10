@@ -29,11 +29,11 @@ export interface ModerationListResponse {
 }
 
 export const bookService = {
-  /** Catalogue query (`GET /api/books`). No params returns the full list. */
+  /*Catalogue query (`GET /api/books`). No params returns the full list. */
   list: (params: BookListQuery = {}): Promise<ApiResult<BookListResponse>> =>
     apiRequest<BookListResponse>(bookEndpoints.list(params)),
 
-  /** Search paginated title/author matches for header autocomplete. */
+  //Search paginated title/author matches for header autocomplete.
   suggestions: (
     query: string,
     page: number,
@@ -44,7 +44,7 @@ export const bookService = {
       { signal }
     ),
 
-  /** Add a title to the inventory (`POST /api/books`). */
+  // Add a title to the inventory (`POST /api/books`).
   create: (book: Omit<Book, 'id'>): Promise<ApiResult<BookResponse>> =>
     apiRequest<BookResponse>(bookEndpoints.create, {
       method: 'POST',
@@ -52,7 +52,7 @@ export const bookService = {
       body: JSON.stringify(book),
     }),
 
-  /** Post a review (`POST /api/books/{id}/review`). */
+  //Post a review (POST /api/books/{id}/review)
   addReview: (
     bookId: string,
     rating: number,
@@ -78,6 +78,7 @@ export const bookService = {
     reviewId: string,
     rating: number,
     comment: string
+    //edit reviw ka type promise define kra hai
   ): Promise<ApiResult<BookResponse>> =>
     apiRequest<BookResponse>(bookEndpoints.reviewAction(bookId, reviewId), {
       method: 'PATCH',
