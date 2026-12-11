@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
-// ── Purchase History Item ──────────────────────────────
+// Purchase History Item
 export interface PurchaseItem {
   bookId: string;
   title: string;
@@ -10,7 +10,7 @@ export interface PurchaseItem {
   coverImage?: string;
 }
 
-// ── Purchase / Order Record ────────────────────────────
+//Purchase / Order Record
 export interface IPurchase {
   orderId: string;
   items: PurchaseItem[];
@@ -20,7 +20,7 @@ export interface IPurchase {
   createdAt: Date;
 }
 
-// ── Saved Address ──────────────────────────────────────
+//Saved Address
 export interface ISavedAddress {
   id: string;
   type: string;
@@ -34,13 +34,13 @@ export interface ISavedAddress {
   landmark?: string;
 }
 
-// ── Linked social account ──────────────────────────────
+// Linked social account 
 export interface IOAuthAccount {
-  provider: 'google' | 'facebook';
+  provider: 'google';
   providerAccountId: string;
 }
 
-// ── User Document ──────────────────────────────────────
+// User Document 
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
@@ -56,7 +56,7 @@ export interface IUser extends Document {
   resetCode?: string;
   resetCodeExpiry?: number;
   purchases: IPurchase[];           // Full purchase history
-  oauthAccounts: IOAuthAccount[];   // Linked Google/Facebook accounts
+  oauthAccounts: IOAuthAccount[];   // Linked Google
   avatarUrl?: string;
   createdAt: Date;
   updatedAt: Date;

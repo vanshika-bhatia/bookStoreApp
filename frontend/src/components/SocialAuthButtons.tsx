@@ -38,8 +38,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({ next = '/'
     setRedirecting(true);
 
     try {
-      // Avoid sending users to Google with an empty client_id when the server
-      // has no credentials configured yet.
+      
       const { data: status } = await authService.getOAuthStatus();
       if (status?.google === false) {
         setRedirecting(false);

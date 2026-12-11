@@ -26,8 +26,7 @@ function sixDigitCode() {
   return randomInt(100000, 1000000).toString();
 }
 
-// ── Auth Operations ───────────────────────────────────
-
+//Auth Operations
 export async function findUserByEmail(email: string) {
   await connectMongoDB();
   return UserModel.findOne({ email: email.trim().toLowerCase() });

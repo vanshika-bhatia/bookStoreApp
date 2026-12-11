@@ -32,7 +32,7 @@ interface BookStoreContextType {
   cartTotal: number;
   cartCount: number;
 
-  // Wishlist
+ 
   wishlist: Set<string>;
   toggleWishlist: (bookId: string) => void;
   isInWishlist: (bookId: string) => boolean;
@@ -404,14 +404,14 @@ export const BookStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     );
   };
 
-  // Remove from Cart
+  
   const removeFromCart = (bookId: string) => {
     setUndoStack((prevStack) => [...prevStack, cart]);
     setCart((prev) => prev.filter((item) => item.book.id !== bookId));
     message.info('Item removed. You can click Undo to restore it.');
   };
 
-  // Undo Remove from Cart
+ 
   const undoRemove = () => {
     if (undoStack.length === 0) {
       message.info('Nothing to undo.');
