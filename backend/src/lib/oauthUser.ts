@@ -18,18 +18,6 @@ const link = (
   providerAccountId: string
 ): IOAuthAccount => ({ provider, providerAccountId });
 
-/**
- * Find-or-create the single Mongoose user for a social sign-in.
- *
- * Safety rules:
- *  - Only called after the Auth.js `signIn` callback has verified the
- *    provider-asserted email address.
- *  - Lookup order is: linked provider account -> verified email -> create.
- *  - Existing password, role, addresses, wishlist and purchases are never
- *    overwritten when linking a provider.
- *  - The unique email index plus the duplicate-key retry prevent duplicates
- *    when two sign-ins race.
- */
 export async function findOrCreateOAuthUser(input: OAuthUserInput): Promise<IUser> {
   await connectMongoDB();
 
@@ -66,7 +54,7 @@ export async function findOrCreateOAuthUser(input: OAuthUserInput): Promise<IUse
     return updated;
   }
 
-  // 3. Brand-new user. A random unusable password hash keeps the existing
+  // 3.new user. A random unusable password hash keeps the existing
   //    required field intact and blocks password login until a reset.
   const passwordHash = await bcrypt.hash(randomBytes(32).toString('hex'), 10);
 

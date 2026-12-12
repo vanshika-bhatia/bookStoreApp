@@ -26,6 +26,8 @@ export async function GET(
     return NextResponse.redirect(new URL('/login?socialError=unsupported_provider', frontend));
   }
 
+
+  //chck credentials
   if (!isProviderConfigured(provider)) {
     return NextResponse.redirect(
       new URL(`/login?socialError=${provider}_not_configured`, frontend)
@@ -34,7 +36,7 @@ export async function GET(
 
   const state = createState();
   const nextPath = safeNextPath(request.nextUrl.searchParams.get('next'));
-  const response = NextResponse.redirect(buildAuthorizeUrl(provider, request, state));
+  const response = NextResponse.redirect(buildAuthorizeUrl(provider, request, state));    //Google authorization URL banata hai
 
   const cookieOptions = {
     httpOnly: true,

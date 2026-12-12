@@ -36,7 +36,7 @@ export interface ISavedAddress {
 
 // Linked social account 
 export interface IOAuthAccount {
-  provider: 'google';
+  provider: 'google' | 'facebook';
   providerAccountId: string;
 }
 
