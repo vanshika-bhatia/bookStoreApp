@@ -111,7 +111,7 @@ export function mapOrder(order: IOrder | OrderRecord): Order {
     createdAt:
       typeof data.createdAt === 'string'
         ? data.createdAt
-        : new Date(createdAtValue).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        : new Date(createdAtValue).toISOString(),
     orderDate:
       data.orderDate ||
       (data.createdAt ? new Date(createdAtValue).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : undefined),

@@ -68,6 +68,7 @@ export async function createOrder(request: NextRequest, body: Record<string, unk
 
   const count = await OrderModel.countDocuments();
   const orderId = `ORD-${Date.now().toString(36).toUpperCase()}`;
+  const createdAt = new Date();
 
   let created;
   try {
@@ -79,8 +80,8 @@ export async function createOrder(request: NextRequest, body: Record<string, unk
       items: body.items as Order['items'],
       totalAmount: Number(body.totalAmount) || 0,
       status: 'Pending',
-      createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      orderDate: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
+      createdAt: createdAt.toISOString(),
+      orderDate: createdAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }),
       queuePosition: count + 1,
       ...(payload?.userId ? { userId: payload.userId } : {}),
     });

@@ -24,7 +24,7 @@ const OrderSchema = new Schema<IOrder>(
     items:           { type: Schema.Types.Mixed, required: true },
     totalAmount:     { type: Number, required: true },
     status:          { type: String, enum: ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'], default: 'Pending' },
-    createdAt:       { type: String, default: () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+    createdAt:       { type: String, default: () => new Date().toISOString() },
     orderDate:       { type: String, default: () => new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) },
     queuePosition:   { type: Number, default: 1 },
     userId:          { type: String },
